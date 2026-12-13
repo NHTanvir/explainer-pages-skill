@@ -1,0 +1,9 @@
+{
+  "name": "explainer-pages",
+  "version": "0.1.0",
+  "description": "Turns Markdown with diagram, diff and table blocks into one offline, script-free HTML page.",
+  "author": { "name": "NHTanvir", "url": "https://github.com/NHTanvir" },
+  "homepage": "https://github.com/NHTanvir/explainer-pages-skill",
+  "repository": "https://github.com/NHTanvir/explainer-pages-skill",
+  "license": "MIT"
+}
