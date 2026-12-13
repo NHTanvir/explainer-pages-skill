@@ -1,0 +1,41 @@
+diff --git a/src/limiter.js b/src/limiter.js
+new file mode 100644
+index 0000000..3b18e51
+--- /dev/null
++++ b/src/limiter.js
+@@ -0,0 +1,8 @@
++const tries = new Map();
++
++export function allow(name, now = Date.now(), limit = 10) {
++  const recent = (tries.get(name) ?? []).filter((time) => now - time < 60_000);
++  recent.push(now);
++  tries.set(name, recent);
++  return recent.length <= limit;
++}
+diff --git a/src/login.js b/src/login.js
+index 83db48f..bf2a1c4 100644
+--- a/src/login.js
++++ b/src/login.js
+@@ -1,7 +1,9 @@
++import { allow } from "./limiter.js";
+ import { findUser } from "./users.js";
+ 
+ export async function login(req, res) {
+-  const user = await findUser(req.body.name);
++  if (!allow(req.body.name)) return res.status(429).set("Retry-After", "60").send("Too many tries");
++  const user = await findUser(String(req.body.name));
+   if (!user) return res.status(401).end();
+   return startSession(user, res);
+ }
+diff --git a/docs/auth.md b/docs/login.md
+similarity index 100%
+rename from docs/auth.md
+rename to docs/login.md
+diff --git a/src/old-login.js b/src/old-login.js
+deleted file mode 100644
+index 9daeafb..0000000
+--- a/src/old-login.js
++++ /dev/null
+@@ -1 +0,0 @@
+-module.exports = null;
+\ No newline at end of file

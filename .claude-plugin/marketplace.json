@@ -1,0 +1,7 @@
+{
+  "name": "explainer-pages-skill",
+  "owner": { "name": "NHTanvir", "url": "https://github.com/NHTanvir" },
+  "plugins": [
+    { "name": "explainer-pages", "source": "./", "description": "Turns Markdown with diagram, diff and table blocks into one offline, script-free HTML page.", "version": "0.1.0" }
+  ]
+}
