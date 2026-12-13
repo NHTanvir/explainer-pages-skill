@@ -1,0 +1,52 @@
+{
+  "name": "explainer-pages-skill",
+  "version": "0.1.0",
+  "description": "explainer-pages-skill is a TypeScript skill and CLI that turns agent Markdown into offline HTML diagrams and diffs.",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "ai-agents",
+    "diagrams",
+    "html",
+    "svg",
+    "code-review",
+    "diff-viewer",
+    "sequence-diagram",
+    "flowchart",
+    "documentation",
+    "offline-first",
+    "codex",
+    "skill-md",
+    "typescript"
+  ],
+  "homepage": "https://github.com/NHTanvir/explainer-pages-skill",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NHTanvir/explainer-pages-skill.git"
+  },
+  "license": "MIT",
+  "author": "NHTanvir",
+  "type": "module",
+  "bin": {
+    "explainer-pages-skill": "skills/explainer-pages/scripts/explainer-pages.mjs"
+  },
+  "files": [
+    "skills",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node22 --legal-comments=inline --outfile=skills/explainer-pages/scripts/explainer-pages.mjs",
+    "typecheck": "tsc",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "check": "npm run -s typecheck && npm run -s build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "marked": "18.4.1",
+    "typescript": "7.0.2"
+  }
+}
